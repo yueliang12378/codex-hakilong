@@ -1,0 +1,15 @@
+{
+  "name": "agy-hakimipara",
+  "displayName": "Codex 哈基龙控制台",
+  "version": "4.1.10",
+  "author": "Bilibili 陆嘉静",
+  "description": "Codex 哈基龙控制台 · HAKIMI☆PARA（原作者：Bilibili 陆嘉静）。在 Codex 内置浏览器管理 OneBot v11 机器人、角色卡与聊天记忆，使用本机 Codex 登录进行对话。",
+  "logo": "assets/dragon-icon.jpg",
+  "homepage": "https://github.com/LeisureLake/agy-hakimipara",
+  "repository": "https://github.com/LeisureLake/agy-hakimipara",
+  "suggestedPrompts": [
+    "打开 Codex 哈基龙控制台，配置我的 OneBot 机器人",
+    "查看哈基龙的在线状态与群聊白名单",
+    "帮我介绍一下怎么把 NapCat 或 SnowLuma 接入 Codex 哈基龙控制台"
+  ]
+}

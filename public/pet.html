@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>哈基龙桌宠 · GEMINI 桌宠 · HAKIMI☆PARA</title>
+  <style>
+    :root {
+      --bg-grad-a: #eef4ff;
+      --bg-grad-b: #e0ecff;
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-rim: inset 0 0.75px 0.6px rgba(255, 255, 255, 0.92), inset 0 0 0 0.5px rgba(15, 23, 42, 0.14);
+      --glass-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.10);
+      --text-main: #090d16;
+      --text-sub: #334155;
+      --accent: #2563eb;
+      --accent-2: #3b82f6;
+      --accent-glow: rgba(37, 99, 235, 0.26);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-grad-a: #091122;
+        --bg-grad-b: #0f1d38;
+        --glass-bg: rgba(12, 18, 34, 0.52);
+        --glass-bg-strong: rgba(15, 23, 42, 0.72);
+        --glass-rim: inset 0 0.75px 0.6px rgba(255, 255, 255, 0.16), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+        --glass-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.44);
+        --text-main: #f1f5f9;
+        --text-sub: rgba(203, 213, 225, 0.78);
+        --accent: #3b82f6;
+        --accent-2: #60a5fa;
+        --accent-glow: rgba(59, 130, 246, 0.34);
+      }
+    }
+    html[data-theme="dark"] {
+      --bg-grad-a: #091122;
+      --bg-grad-b: #0f1d38;
+      --glass-bg: rgba(12, 18, 34, 0.52);
+      --glass-bg-strong: rgba(15, 23, 42, 0.72);
+      --glass-rim: inset 0 0.75px 0.6px rgba(255, 255, 255, 0.16), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.44);
+      --text-main: #f1f5f9;
+      --text-sub: rgba(203, 213, 225, 0.78);
+      --accent: #3b82f6;
+      --accent-2: #60a5fa;
+      --accent-glow: rgba(59, 130, 246, 0.34);
+    }
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", system-ui, sans-serif;
+      background: radial-gradient(circle at 50% 22%, var(--bg-grad-a), var(--bg-grad-b));
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+    /* 内嵌于控制台 .lg-pet-stage-card 时完全透明，并剥离嵌套 iframe 二次 backdrop-filter 分块边框 */
+    html.is-embed, html.is-embed body {
+      background: transparent !important;
+    }
+    html.is-embed :is(.pet-pill, .pet-btn, .pet-bubble, .pet-chat-form) {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .lg-sf-ico {
+      width: 13px; height: 13px; flex-shrink: 0;
+      stroke: currentColor; fill: none;
+      stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .pet-shell {
+      position: relative; width: 100%; height: 100%;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .pet-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 10px 12px; z-index: 20; flex-wrap: wrap;
+    }
+    .pet-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pet-pill {
+      display: inline-flex; align-items: center; gap: 4.5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 580;
+      background: var(--glass-bg); border: 0;
+      backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%);
+      box-shadow: var(--glass-rim), var(--glass-shadow);
+    }
+    .pet-btn {
+      display: inline-flex; align-items: center; gap: 4.5px;
+      cursor: pointer; border: 0; background: var(--glass-bg);
+      color: var(--text-main); border-radius: 999px; padding: 4px 10px; font-size: 11.5px;
+      font-family: inherit; font-weight: 580;
+      backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%);
+      box-shadow: var(--glass-rim), var(--glass-shadow);
+      transition: transform .16s cubic-bezier(.22,1,.36,1), background .16s ease, box-shadow .16s ease;
+    }
+    .pet-btn:hover { transform: translateY(-1px); background: var(--glass-bg-strong); }
+    .pet-btn:active { transform: scale(0.96); }
+    .pet-btn.is-on {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: inset 0 0.75px 0.6px rgba(255, 255, 255, 0.45), 0 6px 16px -4px var(--accent-glow);
+    }
+
+    .pet-stage {
+      position: relative; flex: 1; width: 100%; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pet-actor {
+      position: absolute; width: 200px; height: 220px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: grab; touch-action: none; backface-visibility: hidden;
+      transform-origin: 50% 18%;
+    }
+    .pet-actor.is-dragging { will-change: transform; }
+    .pet-actor:active { cursor: grabbing; }
+
+    /* 零白边液态玻璃对话气泡 */
+    .pet-bubble {
+      position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+      min-width: 172px; max-width: min(292px, 86vw);
+      padding: 10px 13px; border-radius: 18px;
+      background: var(--glass-bg-strong); border: 0;
+      backdrop-filter: blur(22px) saturate(175%); -webkit-backdrop-filter: blur(22px) saturate(175%);
+      box-shadow: var(--glass-rim), var(--glass-shadow);
+      font-size: 12.8px; line-height: 1.5; color: var(--text-main);
+      user-select: text; -webkit-user-select: text;
+      transition: opacity .22s ease, transform .22s ease;
+      z-index: 15;
+    }
+    .pet-bubble[hidden] { display: none; }
+    .pet-bubble::after {
+      content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+      border-width: 6px 6px 0 6px; border-style: solid;
+      border-color: var(--glass-bg-strong) transparent transparent transparent;
+    }
+    .pet-bubble-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11px; color: var(--text-sub); margin-bottom: 3px;
+    }
+    .pet-bubble-text { word-break: break-word; white-space: pre-wrap; }
+
+    .pet-rig-wrap {
+      width: 185px; height: 195px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #petCrossPetImg {
+      filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.18));
+      width: 186px; height: 186px; object-fit: contain; pointer-events: none;
+    }
+    .pet-actor.is-dragging #petCrossPetImg {
+      filter: none;
+    }
+    #petCustomAvatar {
+      width: 146px; height: 146px; border-radius: 36px; object-fit: cover;
+      border: 0;
+      box-shadow: var(--glass-rim), 0 12px 26px rgba(15, 23, 42, 0.22);
+    }
+
+    .pet-shadow {
+      width: 104px; height: 16px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.18), transparent 72%);
+      margin-top: -8px; pointer-events: none;
+    }
+
+    .pet-heart {
+      position: absolute; font-size: 16px; pointer-events: none;
+      animation: floatHeart .95s ease-out forwards;
+    }
+    @keyframes floatHeart {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-48px) scale(1.25); }
+    }
+
+    .pet-dock {
+      padding: 8px 12px 12px; z-index: 20;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .pet-interop-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11px; color: var(--text-sub); padding: 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pet-chat-form {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--glass-bg-strong); border: 0;
+      border-radius: 999px; padding: 4px 5px 4px 14px;
+      backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%);
+      box-shadow: var(--glass-rim), var(--glass-shadow);
+    }
+    .pet-chat-input {
+      flex: 1; border: none; outline: none; background: transparent;
+      color: var(--text-main); font-family: inherit; font-size: 12.8px; min-width: 0;
+      user-select: text; -webkit-user-select: text;
+    }
+    .pet-chat-input::placeholder { color: var(--text-sub); opacity: 0.78; }
+    .pet-chat-send {
+      border: none; border-radius: 999px; padding: 6px 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: inset 0 0.75px 0.5px rgba(255, 255, 255, 0.42), 0 4px 12px -2px var(--accent-glow);
+      color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      transition: transform .14s ease, opacity .14s ease;
+    }
+    .pet-chat-send:active:not(:disabled) { transform: scale(0.96); }
+    .pet-chat-send:disabled { opacity: 0.52; cursor: wait; }
+  
+    /* v3.5.0-beta.48: 内嵌桌宠舞台气泡非对称弹簧 */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes petStageBubbleSpring {
+        0% { opacity: 0; transform: translate3d(-50%, 7px, 0) scale(0.91); }
+        100% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+      }
+      .pet-bubble, .speech-bubble, #petBubble, #petSpeechBubble {
+        transform-origin: 50% 100%;
+        animation: petStageBubbleSpring 0.23s cubic-bezier(0.22, 1.11, 0.36, 1) both;
+      }
+      .pet-btn:active {
+        transform: scale(0.94);
+        transition-duration: 0.095s;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pet-shell">
+    <header class="pet-topbar">
+      <div class="pet-pills">
+        <span class="pet-pill" id="petNamePill">Gemini 猫耳娘</span>
+        <span class="pet-pill" id="petStatusPill">待机中</span>
+        <span class="pet-pill" id="petCircadianPill" title="连续三态作息与心情">清醒</span>
+      </div>
+      <div class="pet-pills">
+        <button type="button" class="pet-btn" id="petFocusBtn" title="开启后暂停自动主动搭话打扰"><svg class="lg-sf-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>专注</button>
+        <button type="button" class="pet-btn" id="petVoiceBtn" title="桌宠回复同步语音播报"><svg class="lg-sf-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.8a9 9 0 0 1 0 12.4"/></svg>语音</button>
+        <button type="button" class="pet-btn" id="petCompactBtn" title="演示压缩上下文坐行李箱姿态"><svg class="lg-sf-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2.4"/><path d="M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7M5 12h14"/></svg>行李箱</button>
+        <button type="button" class="pet-btn" id="petSkinBtn" title="切换 CrossPet猫娘 / 自设头像"><svg class="lg-sf-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 4.6L18.5 9.4l-4.7 1.8L12 15.8l-1.8-4.6L5.5 9.4l4.7-1.8Z"/><path d="M18.5 16.5v4M16.5 18.5h4"/></svg>换装</button>
+        <button type="button" class="pet-btn" id="petPopBtn" title="唤起桌面透明置顶悬浮桌宠（或独立小窗）" hidden><svg class="lg-sf-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.4"/><path d="M3 8.5h18"/></svg>飘到桌面</button>
+      </div>
+    </header>
+
+    <main class="pet-stage" id="petStage">
+      <div class="pet-actor" id="petActor" title="拖拽拎起摇晃 · 双击摸头 · 单击对话">
+        <div class="pet-bubble" id="petBubble">
+          <div class="pet-bubble-head">
+            <span id="petBubbleChannel">桌面萌宠</span>
+            <span id="petBubbleEmotion">confident</span>
+          </div>
+          <div class="pet-bubble-text" id="petBubbleText">喵呜～主人今天想聊点什么？我在 QQ 和微信记下的事也都记得哦！</div>
+          <button type="button" class="pet-btn" id="petAudioReplayBtn" style="margin-top:5px" hidden><svg class="lg-sf-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>重播语音</button>
+        </div>
+
+        <div class="pet-rig-wrap">
+          <img id="petCrossPetImg" alt="CrossPet 哈基龙" hidden>
+          <img id="petCustomAvatar" alt="猫猫自设桌宠" hidden>
+        </div>
+        <div class="pet-shadow"></div>
+      </div>
+    </main>
+
+    <footer class="pet-dock">
+      <div class="pet-interop-bar">
+        <span id="petInteropHint" style="display:inline-flex;align-items:center;gap:4px"><svg class="lg-sf-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>猫的记忆跨端互通：检测中…</span>
+        <span id="petFpsHint">12fps 动画 · 60fps 物理</span>
+      </div>
+      <form class="pet-chat-form" id="petChatForm" autocomplete="off">
+        <input type="text" class="pet-chat-input" id="petChatInput" maxlength="500" placeholder="和桌宠猫猫说句话（与 QQ / 微信共用记忆）…">
+        <button type="submit" class="pet-chat-send" id="petChatSendBtn">发送</button>
+      </form>
+    </footer>
+  </div>
+  <audio id="petVoiceAudio" hidden></audio>
+  <script src="/views/pet-stage.js"></script>
+</body>
+</html>
